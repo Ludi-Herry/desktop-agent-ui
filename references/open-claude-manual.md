@@ -102,8 +102,8 @@ export function handleCompositionEnd() {
 
 export function handleComposerKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>, onSend: () => void) {
   if (e.key === 'Enter' && !e.shiftKey) {
-    if (e.nativeEvent.isComposing) {
-      return; // 原生组字中直接放行
+    if (e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229) {
+      return; // 原生组字中直接放行；Safari 确认选词的回车 isComposing 可能已为 false，靠 229 补判 (EP39)
     }
     const elapsed = performance.now() - lastCompositionEndTime;
     if (elapsed < 500) {

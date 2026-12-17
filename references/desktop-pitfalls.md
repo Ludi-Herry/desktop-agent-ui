@@ -94,7 +94,8 @@
 
 ### 键盘交互与 IME 组合输入
 - 发送键默认为 `Enter`，换行使用 `Shift + Enter`（或随系统偏好支持 `Ctrl/Cmd + Enter`）；
-- 中文拼音等组字期间（`isComposing` 为 true），按下 `Enter` 仅确认候选词，严禁直接触发消息提交（精密解法见 [手册导读](open-claude-manual.md) 中 500ms 时间戳守卫）。
+- 中文拼音等组字期间（`isComposing` 为 true），按下 `Enter` 仅确认候选词，严禁直接触发消息提交（精密解法见 [手册导读](open-claude-manual.md) 中 500ms 时间戳守卫）；
+- 只看 `isComposing` 不够：Safari 上确认选词的回车可能已是 false，需同时判断 `keyCode === 229` 或时间戳（来源：Chrome《IME-safe enter-to-submit》指南、WebKit bug 165004，EP39）。
 
 ### 历史返回与精确滚动位置恢复
 - 从详情页返回列表或对话主视图时，应依靠数据项唯一 ID 或精准记录的 `scrollY` 恢复视口；
